@@ -1,5 +1,5 @@
 standard_version: 1
-format: dashboard
+format: flask
 python: ">=3.12"
 oci_services: []
 deployment: local

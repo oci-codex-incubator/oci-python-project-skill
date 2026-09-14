@@ -2,10 +2,12 @@
 
 A reusable Codex skill and starter templates for OCI Python repositories.
 
-The standard intentionally supports two shapes:
+The standard intentionally supports four shapes:
 
 - **CLI** — an operator or automation tool built with Typer.
-- **Dashboard** — a browser-facing OCI application built with FastAPI and Jinja templates.
+- **Streamlit** — a Python-first internal data dashboard.
+- **Flask** — a small server-rendered web application.
+- **FastAPI + JavaScript** — a browser application with a defined API and client-code boundary.
 
 Both shapes use `src/` packaging, `uv` dependency management, environment-based OCI configuration, `pytest`, and a small set of durable context and documentation files. A repository declares its selected shape in `.oci-project.yml`; the included checker can then verify the shared completion contract.
 

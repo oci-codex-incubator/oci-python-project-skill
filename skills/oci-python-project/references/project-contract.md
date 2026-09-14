@@ -29,7 +29,7 @@ Every project adopting this standard has the following shape. The goal is a pred
 
 ```yaml
 standard_version: 1
-format: cli # cli | dashboard
+format: cli # cli | streamlit | flask | fastapi-js
 python: ">=3.12"
 oci_services:
   - object-storage

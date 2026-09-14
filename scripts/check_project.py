@@ -42,8 +42,9 @@ def check(root: Path) -> list[str]:
     if manifest_value(manifest, "standard_version") != "1":
         errors.append(".oci-project.yml must set standard_version: 1")
     project_format = manifest_value(manifest, "format")
-    if project_format not in {"cli", "dashboard"}:
-        errors.append(".oci-project.yml format must be cli or dashboard")
+    valid_formats = {"cli", "streamlit", "flask", "fastapi-js"}
+    if project_format not in valid_formats:
+        errors.append(".oci-project.yml format must be cli, streamlit, flask, or fastapi-js")
         return errors
     if not manifest_value(manifest, "python"):
         errors.append(".oci-project.yml must declare python")
@@ -67,6 +68,8 @@ def check(root: Path) -> list[str]:
         errors.append("pyproject.toml must declare requires-python")
     if project_format == "cli" and "[project.scripts]" not in pyproject:
         errors.append("CLI projects must expose a [project.scripts] entry point")
+    if project_format == "fastapi-js" and not any((package / "static").is_dir() for package in packages):
+        errors.append("fastapi-js projects need a static directory in an importable src package")
     return errors
 
 

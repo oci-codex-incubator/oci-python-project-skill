@@ -1,6 +1,6 @@
 # __PROJECT_NAME__
 
-Describe the user workflow this dashboard supports.
+Describe the user workflow and API boundary this application supports.
 
 ## Development
 
