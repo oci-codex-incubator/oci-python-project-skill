@@ -1,0 +1,17 @@
+[project]
+name = "__PROJECT_NAME__"
+version = "0.1.0"
+description = "OCI browser dashboard"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115.0", "jinja2>=3.1.0", "oci>=2.0.0", "uvicorn>=0.30.0"]
+
+[dependency-groups]
+dev = ["httpx>=0.27.0", "pytest>=8.0.0", "ruff>=0.8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

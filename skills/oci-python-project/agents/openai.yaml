@@ -1,0 +1,4 @@
+interface:
+  display_name: OCI Python Project
+  short_description: Create standardized OCI Python projects
+  default_prompt: Create an OCI Python project using the organization standard.

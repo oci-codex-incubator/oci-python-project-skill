@@ -1,0 +1,6 @@
+standard_version: 1
+format: dashboard
+python: ">=3.12"
+oci_services: []
+deployment: local
+exceptions: []
