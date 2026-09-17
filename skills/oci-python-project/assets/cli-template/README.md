@@ -2,13 +2,15 @@
 
 Describe the operator problem this CLI solves.
 
-## Development
+## Quick start
 
 ```bash
 uv sync --all-groups
+cp run/.env.example run/.env
+./run/local.sh
 uv run __PROJECT_SLUG__ --help
 uv run pytest
 uv run ruff check .
 ```
 
-Document OCI authentication, required environment variables, and the first useful command here.
+Copy `run/.env.example` to `run/.env` and adjust it before starting. See [run/README.md](run/README.md) for all run, build, and deployment options.

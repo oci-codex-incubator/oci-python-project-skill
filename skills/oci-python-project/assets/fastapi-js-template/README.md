@@ -2,13 +2,14 @@
 
 Describe the user workflow and API boundary this application supports.
 
-## Development
+## Quick start
 
 ```bash
 uv sync --all-groups
-uv run uvicorn __PROJECT_SLUG__.app:app --reload
+cp run/.env.example run/.env
+./run/local.sh
 uv run pytest
 uv run ruff check .
 ```
 
-Document OCI authentication, required environment variables, and the first useful browser workflow here.
+See [run/README.md](run/README.md) for all run, build, and deployment options.

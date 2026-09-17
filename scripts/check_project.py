@@ -18,6 +18,9 @@ COMMON_PATHS = (
     "AGENTS.md",
     "README.md",
     "pyproject.toml",
+    "run/.env.example",
+    "run/README.md",
+    "run/local.sh",
     "docs/architecture.md",
     "docs/requirements.md",
     "docs/decisions",
@@ -52,8 +55,36 @@ def check(root: Path) -> list[str]:
         errors.append(".oci-project.yml must declare oci_services")
     if "deployment:" not in manifest:
         errors.append(".oci-project.yml must declare deployment")
+    deployment = manifest_value(manifest, "deployment")
+    if deployment not in {"local", "container", "function", "oci-devops"}:
+        errors.append(".oci-project.yml deployment must be local, container, function, or oci-devops")
+    if deployment == "container":
+        container_paths = (
+            "Dockerfile",
+            ".dockerignore",
+            "run/container.env.example",
+            "run/build-container.sh",
+            "run/deploy-oci-container-lb.sh",
+        )
+        errors.extend(
+            f"container deployments need {path}" for path in container_paths if not (root / path).is_file()
+        )
     if "exceptions:" not in manifest:
         errors.append(".oci-project.yml must declare exceptions")
+
+    env_example_path = root / "run/.env.example"
+    if env_example_path.is_file():
+        env_example = env_example_path.read_text(encoding="utf-8")
+        for section in ("Required", "Optional local", "Optional container", "Generic"):
+            if f"# {section}" not in env_example:
+                errors.append(f"run/.env.example must document a {section!r} section")
+    local_runner_path = root / "run/local.sh"
+    if local_runner_path.is_file():
+        local_runner = local_runner_path.read_text(encoding="utf-8")
+        if "set -eu" not in local_runner:
+            errors.append("run/local.sh must enable strict shell mode with 'set -eu'")
+        if "RUN_ENV_FILE" not in local_runner or "PROJECT_RUN_COMMAND" not in local_runner:
+            errors.append("run/local.sh must load a named environment file and validate PROJECT_RUN_COMMAND")
 
     packages = [path for path in (root / "src").iterdir()] if (root / "src").is_dir() else []
     packages = [path for path in packages if path.is_dir() and (path / "__init__.py").is_file()]

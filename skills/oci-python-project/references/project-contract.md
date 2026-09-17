@@ -9,6 +9,10 @@ Every project adopting this standard has the following shape. The goal is a pred
 ├── AGENTS.md
 ├── README.md
 ├── pyproject.toml
+├── run/
+│   ├── .env.example
+│   ├── README.md
+│   └── local.sh
 ├── docs/
 │   ├── architecture.md
 │   ├── requirements.md
@@ -38,6 +42,9 @@ exceptions: []
 ```
 
 - `README.md` states the purpose, prerequisites, setup, test/lint commands, and one useful first operation.
+- `README.md` is intentionally terse and links to `run/README.md` for the complete operational guide.
+- `run/` is the single entry point for developer and operator commands. It contains a commented, sourceable `.env.example`, an idempotent `local.sh`, and `README.md` covering all supported options. A copied `run/.env` is local-only and ignored.
+- A project with `deployment: container` also has `Dockerfile`, `.dockerignore`, `run/container.env.example`, `run/build-container.sh`, and `run/deploy-oci-container-lb.sh`. It deploys only into named, pre-existing OCI networking and Load Balancer resources unless the project explicitly documents another ownership model.
 - `docs/architecture.md` identifies boundaries, OCI service interactions, data sensitivity, and error/observability strategy.
 - `docs/requirements.md` lists OCI resources, IAM permissions in least-privilege language, required environment variables, and deployment prerequisites. Never put secret values in it.
 - `AGENTS.md` provides only project-local working context: package map, safe development commands, verification commands, and constraints.

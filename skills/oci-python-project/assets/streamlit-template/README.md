@@ -4,6 +4,9 @@ Describe the internal dashboard workflow.
 
 ```bash
 uv sync --all-groups
-uv run streamlit run src/__PROJECT_SLUG__/app.py
+cp run/.env.example run/.env
+./run/local.sh
 uv run pytest
 ```
+
+See [run/README.md](run/README.md) for all run, build, and deployment options.

@@ -13,7 +13,7 @@ Both shapes use `src/` packaging, `uv` dependency management, environment-based 
 
 ## Use the skill
 
-Install or link the [`skills/oci-python-project`](skills/oci-python-project/SKILL.md) directory as a Codex skill, then ask Codex to create an OCI Python project. The skill asks for only the choices that change the implementation: project purpose, UI shape, OCI services, authentication/deployment model, and delivery requirements.
+Install or link the [`skills/oci-python-project`](skills/oci-python-project/SKILL.md) directory as a Codex skill, then ask Codex to create an OCI Python project. The skill asks for only the choices that change the implementation: project purpose, UI shape, OCI services, authentication/deployment model, and delivery requirements. It explicitly asks whether to support local running only or OCI Container Instances behind an OCI Load Balancer. Generated projects always have a root `run/` directory with a sample environment file, local runner, and detailed operational README; container artifacts are added only for the container option.
 
 ## Verify a repository
 
