@@ -46,7 +46,8 @@ class ProjectContractTests(unittest.TestCase):
         manifest.write_text(manifest.read_text(encoding="utf-8").replace("deployment: local", "deployment: container"))
         errors = check_project.check(project)
         self.assertIn("container deployments need Dockerfile", errors)
-        self.assertIn("container deployments need run/deploy-oci-container-lb.sh", errors)
+        self.assertIn("container deployments need run/build-push-image.sh", errors)
+        self.assertIn("container deployments need run/deploy-container-instance.sh", errors)
 
     def test_invalid_deployment_is_reported(self) -> None:
         project = self.make_project()
@@ -59,3 +60,10 @@ class ProjectContractTests(unittest.TestCase):
         environment = project / "run" / ".env.example"
         environment.write_text("export PROJECT_RUN_COMMAND='uv run sample_project --help'\n", encoding="utf-8")
         self.assertIn("run/.env.example must document a 'Required' section", check_project.check(project))
+
+    def test_container_uses_one_environment_file(self) -> None:
+        project = self.make_project()
+        manifest = project / ".oci-project.yml"
+        manifest.write_text(manifest.read_text(encoding="utf-8").replace("deployment: local", "deployment: container"))
+        (project / "run" / "container.env.example").write_text("", encoding="utf-8")
+        self.assertIn("container deployments must use only run/.env.example for configuration", check_project.check(project))

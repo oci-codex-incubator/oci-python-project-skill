@@ -10,7 +10,7 @@ cp run/.env.example run/.env
 ./run/local.sh
 ```
 
-`run/.env` is sourceable shell configuration and is ignored by Git. Set `PROJECT_RUN_COMMAND` only when changing the launch behavior. Optional OCI SDK configuration is documented in the file; use a local OCI profile or the project’s documented alternative authentication method. Use another file without modifying Git-tracked configuration with `RUN_ENV_FILE=/secure/path/project.env ./run/local.sh`.
+`run/.env` is the one sourceable configuration file for local and container commands and is ignored by Git. Its Required, Local, and Container sections identify required inputs, optional inputs, and defaults. Set `PROJECT_RUN_COMMAND` only when changing the launch behavior. Optional OCI SDK configuration is documented in the file; use a local OCI profile or the project’s documented alternative authentication method. Use another file without modifying Git-tracked configuration with `RUN_ENV_FILE=/secure/path/project.env ./run/local.sh`.
 
 ## Tests and checks
 
@@ -22,4 +22,4 @@ python scripts/check_project.py .
 
 ## Container deployment
 
-This starter is local-only. If Container Instances behind an OCI Load Balancer are required, generate the container artifacts described in the project standard and document the image, existing network/Load Balancer inputs, health endpoint, rollout, and rollback here.
+This starter is local-only. For OCI Container Instances, add `run/build-push-image.sh` and `run/deploy-container-instance.sh`. Extend the Container section of the same `run/.env.example` with every required input, optional setting, and default. Document the image, existing network inputs, any Load Balancer ownership and inputs, health endpoint, rollout, and rollback here.

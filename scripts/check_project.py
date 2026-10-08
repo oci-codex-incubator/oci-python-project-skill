@@ -62,20 +62,27 @@ def check(root: Path) -> list[str]:
         container_paths = (
             "Dockerfile",
             ".dockerignore",
-            "run/container.env.example",
-            "run/build-container.sh",
-            "run/deploy-oci-container-lb.sh",
+            "run/build-push-image.sh",
+            "run/deploy-container-instance.sh",
         )
         errors.extend(
             f"container deployments need {path}" for path in container_paths if not (root / path).is_file()
         )
+        if (root / "run/container.env.example").exists():
+            errors.append("container deployments must use only run/.env.example for configuration")
+        for path in container_paths[-2:]:
+            script_path = root / path
+            if script_path.is_file():
+                script = script_path.read_text(encoding="utf-8")
+                if "RUN_ENV_FILE" not in script or ".env" not in script:
+                    errors.append(f"{path} must load run/.env and support RUN_ENV_FILE")
     if "exceptions:" not in manifest:
         errors.append(".oci-project.yml must declare exceptions")
 
     env_example_path = root / "run/.env.example"
     if env_example_path.is_file():
         env_example = env_example_path.read_text(encoding="utf-8")
-        for section in ("Required", "Optional local", "Optional container", "Generic"):
+        for section in ("Required", "Local", "Container"):
             if f"# {section}" not in env_example:
                 errors.append(f"run/.env.example must document a {section!r} section")
     local_runner_path = root / "run/local.sh"

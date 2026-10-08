@@ -43,8 +43,8 @@ exceptions: []
 
 - `README.md` states the purpose, prerequisites, setup, test/lint commands, and one useful first operation.
 - `README.md` is intentionally terse and links to `run/README.md` for the complete operational guide.
-- `run/` is the single entry point for developer and operator commands. It contains a commented, sourceable `.env.example`, an idempotent `local.sh`, and `README.md` covering all supported options. A copied `run/.env` is local-only and ignored.
-- A project with `deployment: container` also has `Dockerfile`, `.dockerignore`, `run/container.env.example`, `run/build-container.sh`, and `run/deploy-oci-container-lb.sh`. It deploys only into named, pre-existing OCI networking and Load Balancer resources unless the project explicitly documents another ownership model.
+- `run/` is the single entry point for developer and operator commands. It contains a commented, sourceable `.env.example` with Required, Local, and Container sections, an idempotent `local.sh`, and `README.md` covering all supported options. Scripts share one ignored `run/.env`; `RUN_ENV_FILE` may point them to another file with the same schema. Each variable is marked REQUIRED, OPTIONAL, or DEFAULT for the operation that uses it.
+- A project with `deployment: container` also has `Dockerfile`, `.dockerignore`, `run/build-push-image.sh` and `run/deploy-container-instance.sh`. It uses named, pre-existing OCI networking resources; Load Balancer ownership is explicit, including when backend setup is a separate operator step.
 - `docs/architecture.md` identifies boundaries, OCI service interactions, data sensitivity, and error/observability strategy.
 - `docs/requirements.md` lists OCI resources, IAM permissions in least-privilege language, required environment variables, and deployment prerequisites. Never put secret values in it.
 - `AGENTS.md` provides only project-local working context: package map, safe development commands, verification commands, and constraints.
