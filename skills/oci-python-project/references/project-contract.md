@@ -37,7 +37,7 @@ format: cli # cli | streamlit | flask | fastapi-js
 python: ">=3.12"
 oci_services:
   - object-storage
-deployment: local # local | container | function | oci-devops
+deployment: local # local | container
 exceptions: []
 ```
 
@@ -53,3 +53,7 @@ exceptions: []
 ## Completion rule
 
 A repository is structurally complete only when the contract paths exist, its manifest matches its implementation format, the relevant entry point exists, tests/lint pass, and `check_project.py` passes. This is a baseline—not evidence that IAM policies, live OCI integrations, or production deployment are correct. Starter assets intentionally omit `uv.lock`, because it must be generated after placeholder replacement with `uv lock`.
+
+## Deployment support
+
+`local` and `container` are the maintained workflows. The checker also recognizes legacy `function` and `oci-devops` values for compatibility; these have no starter or verified deployment workflow here. Existing users must document their own implementation and verification. Do not select them for a new generated project without an explicit extension to this standard.

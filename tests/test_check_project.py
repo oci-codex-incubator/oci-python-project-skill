@@ -11,7 +11,6 @@ from pathlib import Path
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 CHECKER_PATH = REPOSITORY_ROOT / "scripts" / "check_project.py"
-CLI_TEMPLATE = REPOSITORY_ROOT / "skills" / "oci-python-project" / "assets" / "cli-template"
 
 spec = importlib.util.spec_from_file_location("check_project", CHECKER_PATH)
 assert spec and spec.loader
@@ -20,11 +19,11 @@ spec.loader.exec_module(check_project)
 
 
 class ProjectContractTests(unittest.TestCase):
-    def make_project(self) -> Path:
+    def make_project(self, project_format: str = "cli") -> Path:
         temporary_directory = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, temporary_directory)
         project = temporary_directory / "project"
-        shutil.copytree(CLI_TEMPLATE, project)
+        shutil.copytree(REPOSITORY_ROOT / f"skills/oci-python-project/assets/{project_format}-template", project)
         for path in project.rglob("*"):
             if path.is_file():
                 path.write_text(
@@ -33,6 +32,7 @@ class ProjectContractTests(unittest.TestCase):
                     .replace("__PROJECT_NAME__", "sample-project"),
                     encoding="utf-8",
                 )
+        (project / "src/__PROJECT_SLUG__").rename(project / "src/sample_project")
         (project / "docs" / "decisions").mkdir(exist_ok=True)
         (project / "uv.lock").touch()
         return project
@@ -67,3 +67,23 @@ class ProjectContractTests(unittest.TestCase):
         manifest.write_text(manifest.read_text(encoding="utf-8").replace("deployment: local", "deployment: container"))
         (project / "run" / "container.env.example").write_text("", encoding="utf-8")
         self.assertIn("container deployments must use only run/.env.example for configuration", check_project.check(project))
+
+    def test_all_local_formats_satisfy_the_contract(self) -> None:
+        for project_format in ("cli", "streamlit", "flask", "fastapi-js"):
+            with self.subTest(project_format=project_format):
+                self.assertEqual(check_project.check(self.make_project(project_format)), [])
+
+    def test_complete_container_uses_shared_config(self) -> None:
+        project = self.make_project()
+        manifest = project / ".oci-project.yml"
+        manifest.write_text(manifest.read_text().replace("deployment: local", "deployment: container"))
+        for name in ("Dockerfile", ".dockerignore"):
+            (project / name).touch()
+        for name in ("build-push-image.sh", "deploy-container-instance.sh"):
+            (project / "run" / name).write_text('#!/bin/sh\n. "${RUN_ENV_FILE:-run/.env}"\n')
+        self.assertEqual(check_project.check(project), [])
+
+    def test_missing_format_entrypoint_is_reported(self) -> None:
+        project = self.make_project("flask")
+        (project / "src/sample_project/app.py").unlink()
+        self.assertIn("flask projects need app.py in an importable src package", check_project.check(project))

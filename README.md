@@ -43,3 +43,11 @@ The checker validates required files, the manifest, package layout, and the form
 - `skills/oci-python-project/assets/ci/check-project-standard.yml` — a CI workflow adopters can copy to run the checker in their repository.
 
 The templates contain `__PROJECT_SLUG__` and `__PROJECT_NAME__` placeholders. Replace them when creating a project; do not use them as literal names.
+
+## Maintaining this skill
+
+Run `python3 scripts/verify_templates.py` to materialize every starter in a temporary directory, replace placeholders (including package paths), generate a lockfile, install from that lockfile, and run checks, tests, builds, cleanup where applicable, and the structural checker. Select one format with `--format NAME` (cli, streamlit, flask, fastapi-js). Requires Python 3.12+, uv, and access to the requested Python version and package-registry access; it needs no OCI credentials and changes no cloud resources. CI runs each format independently. Generated test projects are removed afterward.
+
+Run `python3 -m unittest discover -s tests -v` for checker regressions. Use `--python 3.12` or `--python 3.13` with the template verifier to select its interpreter.
+
+See the [organization contribution guide](https://github.com/oci-codex-incubator/.github/blob/main/CONTRIBUTING.md), [licensing guidance](https://github.com/oci-codex-incubator/.github/blob/main/docs/licensing.md), and [project catalog and roadmap](https://github.com/oci-codex-incubator/.github/blob/main/docs/projects.md). To generate an independent example later, use the [reference-application prompts](https://github.com/oci-codex-incubator/.github/blob/main/docs/reference-app-prompts.md).
