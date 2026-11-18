@@ -11,7 +11,7 @@ Create a readable, reviewable OCI Python repository. Use this skill when startin
 
 ## Environment maintenance
 
-For a request to sync or audit an existing application's environment configuration, read [the environment workflow](references/environment-configuration.md), inspect code and operational requirements, and update the example, selected ignored local file, and operation-specific validators. Preserve active values; remove proven-defunct inputs from the example while retaining their values as inactive, clearly marked comments locally. Keep uncertain inputs until indirect consumers are resolved. Do not print local values. Retain established format and deployment choices; a configuration-only request does not need a new project questionnaire.
+For a request to sync or audit an existing application's environment configuration, read [the environment workflow](references/environment-configuration.md), inspect code and operational requirements, and regenerate the example from current code, mirror its supported names/order/explanations in the selected ignored local file while preserving values, and update operation-specific validators. Preserve active values; remove proven-defunct inputs from the example while retaining their values as inactive comments in one final Defunct values section of the local file. Keep uncertain inputs until indirect consumers are resolved. Do not print local values. Retain established format and deployment choices; a configuration-only request does not need a new project questionnaire.
 
 ## Start with the smallest decision set
 
