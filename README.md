@@ -51,3 +51,11 @@ Run `python3 scripts/verify_templates.py` to materialize every starter in a temp
 Run `python3 -m unittest discover -s tests -v` for checker regressions. Use `--python 3.12` or `--python 3.13` with the template verifier to select its interpreter.
 
 See the [organization contribution guide](https://github.com/oci-codex-incubator/.github/blob/main/CONTRIBUTING.md), [licensing guidance](https://github.com/oci-codex-incubator/.github/blob/main/docs/licensing.md), and [project catalog and roadmap](https://github.com/oci-codex-incubator/.github/blob/main/docs/projects.md). To generate an independent example later, use the [reference-application prompts](https://github.com/oci-codex-incubator/.github/blob/main/docs/reference-app-prompts.md).
+
+## Keep environment settings in sync
+
+Ask Codex to apply `oci-python-project` after code or requirements change configuration:
+
+> Scan the application, config loaders, run scripts, and container definitions for environment inputs. Sync run/.env.example and the selected ignored local env file with actual required, optional, conditional, and defaulted settings. Keep them concise and preserve my values. Remove proven-unused variables from the example, but preserve their local values as inactive comments marked DEFUNCT. Keep uncertain indirect consumers for review. Update and test read-only validation for local running, image build/push, and deployment before those operations; report names and results without displaying values.
+
+This is a source-review workflow performed by Codex, not a claim that the structural checker can infer every environment requirement. See the [environment workflow](skills/oci-python-project/references/environment-configuration.md). Existing applications receive project-specific validators or reuse their existing configuration loader; normal run/build/deploy commands validate without rewriting env files.

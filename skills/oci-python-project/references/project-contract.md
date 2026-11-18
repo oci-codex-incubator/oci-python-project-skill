@@ -57,3 +57,7 @@ A repository is structurally complete only when the contract paths exist, its ma
 ## Deployment support
 
 `local` and `container` are the maintained workflows. The checker also recognizes legacy `function` and `oci-devops` values for compatibility; these have no starter or verified deployment workflow here. Existing users must document their own implementation and verification. Do not select them for a new generated project without an explicit extension to this standard.
+
+## Environment lifecycle
+
+Follow [the environment workflow](environment-configuration.md) whenever code or requirements change configuration. Keep the example concise and limited to actual supported inputs. Preserve local values; remove proven-defunct names from the example and retain their values as commented, clearly marked DEFUNCT entries only in the selected ignored local file. Unknown indirect consumers remain unresolved rather than being retired by a search alone. Local run, image build/push, and deploy commands use read-only, operation-specific validation before their work; the structural checker cannot validate these semantics.

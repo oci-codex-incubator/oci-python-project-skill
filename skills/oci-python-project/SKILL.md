@@ -1,6 +1,6 @@
 ---
 name: oci-python-project
-description: Create or standardize a Python project that uses Oracle Cloud Infrastructure, choosing the organization’s CLI, Streamlit, Flask, or FastAPI plus JavaScript format.
+description: Create or standardize OCI Python projects (CLI, Streamlit, Flask, or FastAPI plus JavaScript), and synchronize their environment configuration with application code and operational requirements.
 metadata:
   short-description: Create standardized OCI Python projects
 ---
@@ -8,6 +8,10 @@ metadata:
 # OCI Python Project
 
 Create a readable, reviewable OCI Python repository. Use this skill when starting an OCI-backed Python project or bringing one into the organization standard. Do not use it for a standalone script or a project that does not call OCI services.
+
+## Environment maintenance
+
+For a request to sync or audit an existing application's environment configuration, read [the environment workflow](references/environment-configuration.md), inspect code and operational requirements, and update the example, selected ignored local file, and operation-specific validators. Preserve active values; remove proven-defunct inputs from the example while retaining their values as inactive, clearly marked comments locally. Keep uncertain inputs until indirect consumers are resolved. Do not print local values. Retain established format and deployment choices; a configuration-only request does not need a new project questionnaire.
 
 ## Start with the smallest decision set
 
@@ -40,6 +44,8 @@ Model OCI client creation behind a small adapter or service boundary. Load confi
 
 Record the selected format, Python version, OCI services, and required documentation in `.oci-project.yml`. Keep `AGENTS.md` concise and project-specific: architecture, safe commands, test commands, and constraints—not a duplicate of the README.
 
+Read [the environment workflow](references/environment-configuration.md) when creating configuration or changing code that adds, removes, or changes an input. Keep `run/.env.example`, the selected local file when available, and validation synchronized with actual consumers. Integrate read-only validation into local, image build/push, and deployment entrypoints for the operation they perform; a structural check does not establish valid configuration.
+
 ## Complete and verify
 
 Before declaring the project complete:
@@ -47,6 +53,7 @@ Before declaring the project complete:
 1. Run the dependency manager’s test and lint commands.
 2. Run `python scripts/check_project.py .` (or the organization-provided copy) from the project root.
 3. Confirm `README.md` has a terse local quick start and links to `run/README.md`; confirm that `run/README.md` explains every supported run/build/deployment option while `docs/` explains durable decisions and operational requirements.
-4. Check that no credentials, OCI configuration files, or generated artifacts will be committed.
+4. Verify environment sync, operation-specific validation, and preservation of local values under the [environment workflow](references/environment-configuration.md); report any unavailable local configuration separately.
+5. Check that no credentials, OCI configuration files, or generated artifacts will be committed.
 
 If standardizing an existing repository, preserve its working public interfaces unless the user explicitly requests a breaking change. Explain any exception to the contract in the manifest’s `exceptions` list and in `docs/architecture.md`.
