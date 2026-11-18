@@ -2,6 +2,20 @@
 
 A reusable Codex skill and starter templates for OCI Python repositories.
 
+## Common prompts
+
+Use these in the application repository after installing `oci-python-project`. Replace bracketed text with your project details. The [full prompt guide](https://github.com/oci-codex-incubator/.github/blob/main/docs/prompts.md) has expanded copyable versions.
+
+| Task | Ask Codex |
+| --- | --- |
+| Plan an app | Apply `oci-python-project`. Plan an OCI Python app for [users] to [outcome] using [OCI services]. Create PROJECT_PLAN.md and stop before implementation. |
+| Build the app | Apply `oci-python-project`. Build the approved PROJECT_PLAN.md, verify it, and explain the first useful local operation. |
+| Update an existing app | Apply `oci-python-project` to this OCI app while preserving its public behavior. Verify and document necessary exceptions. |
+| Update configuration | Apply `oci-python-project`. **Update my environment files based on code changes.** Preserve local values, mirror the regenerated example, and archive defunct values as inactive comments at the end. |
+| Prepare containers | Apply `oci-python-project`. **Set me up for Container deployment to OCI.** Prepare and verify the OCI Container Instances/OCIR scripts, configuration, and run guide; do not build/push images or deploy yet. |
+| Create a reference app | Use the [reference-app planning and build/test/commit prompts](https://github.com/oci-codex-incubator/.github/blob/main/docs/reference-app-prompts.md) in a separate empty application repository. |
+| Contribute | Follow the separate **[contribution guide](https://github.com/oci-codex-incubator/.github/blob/main/CONTRIBUTING.md)** for a PR or new-project handoff. |
+
 The standard intentionally supports four shapes:
 
 - **CLI** — an operator or automation tool built with Typer.
