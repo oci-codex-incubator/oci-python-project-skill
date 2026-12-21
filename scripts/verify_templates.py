@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import tempfile
 
-REPO = Path(__file__).resolve().parents[1]
+SKILL = Path(__file__).resolve().parents[1] / "skills/oci-python-project"
 FORMATS = ("cli", "streamlit", "flask", "fastapi-js")
 
 
@@ -21,7 +21,7 @@ def run(project: Path, *command: str) -> None:
 def verify(project_format: str, python: str) -> None:
     with tempfile.TemporaryDirectory(prefix=f"oci-python-{project_format}-") as temporary:
         project = Path(temporary) / "project"
-        shutil.copytree(REPO / f"skills/oci-python-project/assets/{project_format}-template", project)
+        shutil.copytree(SKILL / f"assets/{project_format}-template", project)
         for path in project.rglob("*"):
             if path.is_file():
                 path.write_text(path.read_text().replace("__PROJECT_SLUG__", "sample_project")
@@ -29,7 +29,7 @@ def verify(project_format: str, python: str) -> None:
         (project / "src/__PROJECT_SLUG__").rename(project / "src/sample_project")
         (project / "docs/decisions").mkdir(exist_ok=True)
         (project / "scripts").mkdir(exist_ok=True)
-        shutil.copy2(REPO / "scripts/check_project.py", project / "scripts/check_project.py")
+        shutil.copy2(SKILL / "scripts/check_project.py", project / "scripts/check_project.py")
         print(f"\nVerifying {project_format} on Python {python}", flush=True)
         run(project, "uv", "lock", "--python", python)
         run(project, "uv", "sync", "--frozen", "--python", python)

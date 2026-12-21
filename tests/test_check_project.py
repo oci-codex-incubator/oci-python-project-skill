@@ -61,19 +61,12 @@ class ProjectContractTests(unittest.TestCase):
         environment.write_text("export PROJECT_RUN_COMMAND='uv run sample_project --help'\n", encoding="utf-8")
         self.assertIn("run/.env.example must document a 'Required' section", check_project.check(project))
 
-    def test_container_uses_one_environment_file(self) -> None:
-        project = self.make_project()
-        manifest = project / ".oci-project.yml"
-        manifest.write_text(manifest.read_text(encoding="utf-8").replace("deployment: local", "deployment: container"))
-        (project / "run" / "container.env.example").write_text("", encoding="utf-8")
-        self.assertIn("container deployments must use only run/.env.example for configuration", check_project.check(project))
-
     def test_all_local_formats_satisfy_the_contract(self) -> None:
         for project_format in ("cli", "streamlit", "flask", "fastapi-js"):
             with self.subTest(project_format=project_format):
                 self.assertEqual(check_project.check(self.make_project(project_format)), [])
 
-    def test_complete_container_uses_shared_config(self) -> None:
+    def test_complete_container_accepts_workflow_samples(self) -> None:
         project = self.make_project()
         manifest = project / ".oci-project.yml"
         manifest.write_text(manifest.read_text().replace("deployment: local", "deployment: container"))
@@ -81,6 +74,13 @@ class ProjectContractTests(unittest.TestCase):
             (project / name).touch()
         for name in ("build-push-image.sh", "deploy-container-instance.sh"):
             (project / "run" / name).write_text('#!/bin/sh\n. "${RUN_ENV_FILE:-run/.env}"\n')
+        for name in (
+            ".env.ocir.example",
+            ".env.ghcr-publish.example",
+            ".env.ghcr-deploy.example",
+            "container.env.example",
+        ):
+            (project / "run" / name).write_text("# Workflow settings\n")
         self.assertEqual(check_project.check(project), [])
 
     def test_missing_format_entrypoint_is_reported(self) -> None:

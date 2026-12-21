@@ -10,3 +10,7 @@ build/
 oci_config/
 *.pem
 *.key
+
+/run/.env.*
+!/run/.env.example
+!/run/.env.*.example

@@ -10,7 +10,7 @@ cp run/.env.example run/.env
 ./run/local.sh
 ```
 
-`run/.env` is the one sourceable configuration file for local and container commands and is ignored by Git. Its Required, Local, and Container sections identify required inputs, optional inputs, and defaults. Set `PROJECT_RUN_COMMAND` only when changing the launch behavior. Include OCI SDK overrides only when the implemented authentication provider consumes them; use the project’s documented authentication method. Use another file without modifying Git-tracked configuration with `RUN_ENV_FILE=/secure/path/project.env ./run/local.sh`.
+`run/.env` is the ignored, sourceable configuration for local development. Set `PROJECT_RUN_COMMAND` only when changing the launch behavior. Include OCI SDK overrides only when the implemented authentication provider consumes them; use the project’s documented authentication method. Use another file without modifying Git-tracked configuration with `RUN_ENV_FILE=/secure/path/project.env ./run/local.sh`.
 
 ## Tests and checks
 

@@ -6,3 +6,7 @@ __pycache__/
 *.pem
 *.key
 oci_config/
+
+/run/.env.*
+!/run/.env.example
+!/run/.env.*.example
